@@ -6,7 +6,42 @@ import { adminAuthMiddleware } from "../../middlewares/auth.js";
 import authorizeRoles from "../../middlewares/authorizeRoles.js";
 import verifyOrigin from "../../middlewares/verifyOrigin.js";
 
+import notificationDeviceController from "../../controllers/admin/notificationDevice.controller.js";
+
 const router = express.Router();
+
+// ============================================
+// REGISTER ADMIN MOBILE DEVICE
+// ============================================
+router.post(
+  "/devices",
+  adminAuthMiddleware,
+  verifyOrigin,
+  authorizeRoles("super_admin", "admin", "vendor"),
+  asyncHandler(notificationDeviceController.registerDevice),
+);
+
+// ============================================
+// UPDATE ADMIN DEVICE LANGUAGE
+// ============================================
+router.patch(
+  "/devices/:installationId/language",
+  adminAuthMiddleware,
+  verifyOrigin,
+  authorizeRoles("super_admin", "admin", "vendor"),
+  asyncHandler(notificationDeviceController.updateDeviceLanguage),
+);
+
+// ============================================
+// UNREGISTER ADMIN MOBILE DEVICE
+// ============================================
+router.delete(
+  "/devices/:installationId",
+  adminAuthMiddleware,
+  verifyOrigin,
+  authorizeRoles("super_admin", "admin", "vendor"),
+  asyncHandler(notificationDeviceController.unregisterDevice),
+);
 
 router.get(
   "/",
